@@ -1,0 +1,207 @@
+:root {
+  --bg: #0a0c12;
+  --text: #eef2f7;
+  --cyan: #59d9ff;
+  --dim: #8b94a3;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP", "Hiragino Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+#c {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  pointer-events: none;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(4, 6, 10, 0.55) 100%);
+}
+
+.spacer { height: 1100vh; }
+
+/* ワードマーク */
+.wordmark {
+  position: fixed;
+  top: 28px;
+  left: 6vw;
+  z-index: 10;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  pointer-events: none;
+}
+.wm-main {
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.12em;
+}
+.wm-sub {
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.08em;
+}
+
+/* ヒーロー */
+.hero {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+.hero h1 {
+  font-weight: 900;
+  font-size: clamp(40px, 7vw, 84px);
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-shadow: 0 4px 40px rgba(0, 0, 0, 0.9);
+}
+.hero-sub {
+  margin-top: 20px;
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: #c3cbd8;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+}
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--dim);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.scroll-hint span {
+  display: block;
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(to bottom, transparent, var(--cyan));
+  animation: hint 1.8s ease-in-out infinite;
+}
+@keyframes hint {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* キャプション */
+.caption {
+  position: fixed;
+  left: 6vw;
+  bottom: 14vh;
+  max-width: 720px;
+  opacity: 0;
+  pointer-events: none;
+}
+.caption p:not(.eyebrow) {
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.7;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.7);
+}
+.caption strong { color: var(--cyan); font-weight: 900; }
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--cyan);
+  margin-bottom: 14px;
+}
+
+/* 最終パネル */
+.final {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.final-card {
+  max-width: 760px;
+  margin: 0 4vw;
+  padding: 56px 48px;
+  text-align: center;
+  background: rgba(8, 10, 16, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+}
+.final-card h2 {
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+.final-body {
+  color: #c3cbd8;
+  font-size: clamp(14px, 1.5vw, 16px);
+  line-height: 2;
+  margin-bottom: 28px;
+}
+.chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 36px;
+}
+.chips li {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border: 1px solid rgba(89, 217, 255, 0.45);
+  border-radius: 999px;
+  color: var(--cyan);
+}
+.cta-row { display: flex; gap: 14px; justify-content: center; }
+.cta {
+  display: inline-block;
+  padding: 14px 36px;
+  border-radius: 999px;
+  background: var(--cyan);
+  color: #06232e;
+  font-weight: 900;
+  font-size: 15px;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.cta.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+@media (max-width: 640px) {
+  .caption { bottom: 10vh; right: 6vw; }
+  .cta-row { flex-direction: column; align-items: center; }
+}

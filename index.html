@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>デジタルツインを、体験する | DTRI</title>
+<meta name="description" content="現実の街がデータに変わり、水害シミュレーションとフィジカルAIの学習が動き出す。デジタルツイン総合研究所（DTRI）によるデジタルツイン体験サイト。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="vignette"></div>
+
+<header class="wordmark">
+  <span class="wm-main">DTRI</span>
+  <span class="wm-sub">デジタルツイン総合研究所</span>
+</header>
+
+<!-- ヒーロー -->
+<section class="hero" data-in="0" data-out="0.10">
+  <h1>デジタルツインを、<br>体験する。</h1>
+  <p class="hero-sub">現実の街が、データに変わる3分間。</p>
+  <div class="scroll-hint"><span></span>スクロール</div>
+</section>
+
+<!-- スクロール連動キャプション -->
+<div class="caption" data-in="0.10" data-out="0.17">
+  <p class="eyebrow">01 / CITY</p>
+  <p>ここに、ひとつの街があります。</p>
+</div>
+<div class="caption" data-in="0.17" data-out="0.26">
+  <p class="eyebrow">02 / DIGITIZE</p>
+  <p>スクロールにあわせて、街が丸ごと<br>データに写しとられていきます。</p>
+</div>
+<div class="caption" data-in="0.26" data-out="0.35">
+  <p class="eyebrow">02 / DIGITAL TWIN</p>
+  <p>現実空間をデジタル空間に、そっくりそのまま再現する。<br><strong>これが、デジタルツインです。</strong></p>
+</div>
+<div class="caption" data-in="0.36" data-out="0.43">
+  <p class="eyebrow">03 / SIMULATE</p>
+  <p>双子の街では、<br>現実ではできないことが試せます。</p>
+</div>
+<div class="caption" data-in="0.43" data-out="0.55">
+  <p class="eyebrow">03 / FLOOD</p>
+  <p>たとえば水害。本物の街は沈められません。<br>ツインの中でなら、<strong>何度でも沈めて、何度でも備えられます。</strong></p>
+</div>
+<div class="caption" data-in="0.56" data-out="0.65">
+  <p class="eyebrow">04 / PHYSICAL AI</p>
+  <p>ロボットやAIも同じです。<br>現実で一万回、失敗させるわけにはいかない。</p>
+</div>
+<div class="caption" data-in="0.65" data-out="0.75">
+  <p class="eyebrow">04 / LEARNING</p>
+  <p>だから、ツインの中で一晩に一万回、転ばせて学ばせる。<br>現実世界で動くAI——<strong>フィジカルAIは、こうして育ちます。</strong></p>
+</div>
+<div class="caption" data-in="0.76" data-out="0.86">
+  <p class="eyebrow">05 / TWINS</p>
+  <p>現実と、その双子。<br>ここまでの実験はすべて、隣の街の中で起きていました。</p>
+</div>
+
+<!-- 最終パネル -->
+<section class="final" data-in="0.87" data-out="1.01">
+  <div class="final-card">
+    <p class="eyebrow">DIGITAL TWIN RESEARCH INSTITUTE</p>
+    <h2>私たちは、これを<br>“本物のデータ”でやっています。</h2>
+    <p class="final-body">
+      デジタルツイン総合研究所（DTRI）は、実在都市の3DデータやフィジカルAI基盤の研究開発を通じて、
+      デジタルツインの産業実装を国内最先端で進める研究実装企業です。
+    </p>
+    <ul class="chips">
+      <li>実都市データ（PLATEAU）での実装</li>
+      <li>フィジカルAI基盤「SHOKEI」</li>
+      <li>製造業・自治体との共同実証</li>
+    </ul>
+    <div class="cta-row">
+      <a class="cta" href="mailto:karifu.kuroda@dtsoken.com">お問い合わせ</a>
+      <a class="cta ghost" href="https://dtsoken.com" target="_blank" rel="noopener">DTRIについて</a>
+    </div>
+  </div>
+</section>
+
+<div class="spacer"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>
